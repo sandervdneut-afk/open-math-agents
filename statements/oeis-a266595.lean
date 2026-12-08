@@ -51,10 +51,12 @@ def white (t : ℕ) : ℕ :=
 /-- A266595(n): the number of OFF cells among the cells -n..n of stage n. -/
 def a (n : ℕ) : ℕ := white n
 
+-- Corrected range: the recurrence is stated for 5 < n instead of 4 < n. As printed in the entry it fails
+-- at n = 5, and holds from n = 6 on (issue 222774 in this repository).
 /-- Barker's closed form, recurrence and generating function. -/
 theorem main :
     (∀ n : ℕ, 1 < n → 2 * (a n : ℤ) = 2 * (-1) ^ n * n + 2 * n - 7 * (-1) ^ n + 3) ∧
-    (∀ n : ℕ, 4 < n →
+    (∀ n : ℕ, 5 < n →
       (a n : ℤ) = 2 * a (n - 2) - a (n - 4)) ∧
     mk (fun n => (a n : ℤ)) * ((1 - X) ^ 2 * (1 + X) ^ 2) =
       (X * (2 + 2 * X + X ^ 2 + 2 * X ^ 3 - 3 * X ^ 4) : PowerSeries ℤ) := by
