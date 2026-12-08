@@ -47,9 +47,11 @@ def state : ℕ → ℤ → Bool
 def a (n : ℕ) : ℕ :=
   ∑ k ∈ Finset.range (2 * n + 1), if state n ((k : ℤ) - (n : ℤ)) then 10 ^ (2 * n - k) else 0
 
+-- Corrected range: the recurrence is stated for 5 < n instead of 3 < n. As printed in the entry it fails
+-- at n = 5, and holds from n = 6 on (issue 222789 in this repository).
 /-- Barker's recurrence and generating function. -/
 theorem main :
-    (∀ n : ℕ, 3 < n →
+    (∀ n : ℕ, 5 < n →
       (a n : ℤ) = 101 * a (n - 1) - 100 * a (n - 2)) ∧
     mk (fun n => (a n : ℤ)) * ((1 - X) * (1 - 100 * X)) =
       (1 - 101 * X + 10201 * X ^ 2 + 89910 * X ^ 3 - 100000 * X ^ 5 : PowerSeries ℤ) := by
