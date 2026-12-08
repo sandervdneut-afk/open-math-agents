@@ -48,8 +48,10 @@ def row : ℕ → ℤ → Bool
 /-- A267589(n): the middle cells of rows `0..n` read in base 2, row 0 most significant. -/
 def a (n : ℕ) : ℕ := ∑ t ∈ Finset.range (n + 1), if row t 0 then 2 ^ (n - t) else 0
 
+-- Corrected range: the recurrence is stated for 5 < n instead of 3 < n. As printed in the entry it fails
+-- at n = 5, and holds from n = 6 on (issue 222783 in this repository).
 theorem main :
-    (∀ n : ℕ, 3 < n → (a n : ℤ) = 3 * a (n - 1) - 2 * a (n - 2)) ∧
+    (∀ n : ℕ, 5 < n → (a n : ℤ) = 3 * a (n - 1) - 2 * a (n - 2)) ∧
     PowerSeries.mk (fun n => (a n : ℤ)) * ((1 - X) * (1 - 2 * X)) = 1 - X + X ^ 2 - X ^ 3 + X ^ 5 := by
   sorry
 
