@@ -55,8 +55,10 @@ def on (t : ℕ) : ℕ := ∑ k ∈ Finset.range (2 * t + 1), if row t ((t : ℤ
 /-- A267882(n): the total number of ON cells in rows `0..n`. -/
 def a (n : ℕ) : ℕ := ∑ t ∈ Finset.range (n + 1), on t
 
+-- Corrected range: the recurrence is stated for 5 < n instead of 2 < n. As printed in the entry it fails
+-- at n = 5, and holds from n = 6 on (issue 222798 in this repository).
 theorem main :
-    (∀ n : ℕ, 2 < n → (a n : ℤ) = 3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)) ∧
+    (∀ n : ℕ, 5 < n → (a n : ℤ) = 3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)) ∧
     PowerSeries.mk (fun n => (a n : ℤ)) * (1 - X) ^ 3 = 1 - 2 * X + 4 * X ^ 2 - X ^ 5 ∧
     PowerSeries.mk (fun n => (a n : ℚ) / (Nat.factorial n : ℚ)) =
       PowerSeries.exp ℚ * (X ^ 2 + 3 * X - 5) + C (1 / 2 : ℚ) * X ^ 2 + 3 * X + 6 := by
